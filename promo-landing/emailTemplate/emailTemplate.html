@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<title>PlayMint — Email Preview</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+		<!-- Favicons -->
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="../favicon_io/apple-touch-icon.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="../favicon_io/favicon-32x32.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="16x16"
+			href="../favicon_io/favicon-16x16.png"
+		/>
+		<link rel="manifest" href="../favicon_io/site.webmanifest" />
+		<link rel="shortcut icon" href="../favicon_io/android-chrome-512x512.png" />
+
+		<style>
+			:root {
+				color-scheme: dark light;
+			}
+			html,
+			body {
+				margin: 0;
+				padding: 0;
+				background: #0f1011;
+				font-family: Arial, Helvetica, sans-serif;
+			}
+			a {
+				color: #53ffbd;
+				text-decoration: none;
+			}
+
+			/* Simple site header (preview only) */
+			.sitebar {
+				width: 100%;
+				background: #0f1011;
+				border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+			}
+			.sitebar__inner {
+				max-width: 1040px;
+				margin: auto;
+				padding: 16px 20px;
+				text-align: center;
+			}
+			.sitebar__logo {
+				display: block;
+				margin: 0 auto 8px;
+			}
+			.sitebar__nav a {
+				margin: 0 10px;
+				font-weight: 600;
+				letter-spacing: 0.02em;
+			}
+
+			/* Email preview card */
+			.wrap {
+				padding: 28px 12px;
+			}
+			.card {
+				max-width: 640px;
+				margin: 0 auto;
+				background: #151718;
+				border-radius: 16px;
+				box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+				overflow: hidden;
+			}
+
+			/* Header inside the card */
+			.card__head {
+				padding: 20px 28px;
+			}
+			.head__row {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+				gap: 12px;
+			}
+			.head__logo {
+				display: block;
+			}
+
+			/* HERO: text left, image right (desktop) */
+			.hero {
+				padding: 40px;
+				background: #151718;
+			}
+			.hero__grid {
+				display: grid;
+				grid-template-columns: 1.1fr 0.9fr;
+				align-items: center;
+				gap: 24px;
+			}
+			.hero__copy {
+				padding: 0;
+			}
+			.hero__title {
+				margin: 0 0 12px;
+				color: #fff;
+				font-weight: 800;
+				font-size: 40px;
+				line-height: 1.05;
+				letter-spacing: -0.02em;
+			}
+			.accent {
+				color: #53ffbd;
+			}
+			.hero__text {
+				margin: 0 0 18px;
+				color: #a7bbb3;
+				font-size: 17px;
+				line-height: 1.55;
+			}
+			.btn {
+				display: inline-block;
+				background: #53ffbd;
+				color: #081811;
+				font-weight: 700;
+				padding: 14px 26px;
+				border-radius: 12px;
+				box-shadow: 0 8px 24px rgba(83, 255, 189, 0.35);
+			}
+
+			/* Right image block */
+			.hero__art {
+				text-align: center;
+			}
+			.hero__img {
+				width: 100%;
+				max-width: 300px;
+				height: auto;
+				display: block;
+				margin: 0 auto 8px;
+				border-radius: 12px;
+			}
+			.muted {
+				color: #8ea59b;
+				font-size: 12px;
+				letter-spacing: 0.03em;
+				text-align: center;
+			}
+
+			/* Features */
+			.features {
+				padding: 8px 20px 28px;
+				display: grid;
+				grid-template-columns: repeat(3, 1fr);
+				gap: 12px;
+			}
+			.feat {
+				background: #0f1011;
+				border-radius: 12px;
+				padding: 18px;
+			}
+			.feat h3 {
+				margin: 12px 0 6px;
+				color: #eaf7f1;
+				font-size: 16px;
+			}
+			.feat p {
+				margin: 0;
+				color: #9eb3ab;
+				font-size: 14px;
+				line-height: 1.5;
+			}
+
+			/* Footer */
+			.card__foot {
+				padding: 22px 28px;
+				background: #0f1011;
+				color: #7f948c;
+				font-size: 12px;
+				line-height: 1.6;
+			}
+			.social img {
+				width: 20px;
+				height: 20px;
+				margin-left: 8px;
+				vertical-align: middle;
+			}
+
+			/* Mobile */
+			@media (max-width: 600px) {
+				.hero {
+					padding: 28px 24px;
+				}
+				.hero__grid {
+					display: block;
+				}
+				.hero__copy {
+					text-align: center;
+				}
+				.btn {
+					margin: 0 auto;
+					display: inline-block;
+				}
+				.features {
+					grid-template-columns: 1fr;
+					padding: 8px 16px 24px;
+				}
+				.card__foot {
+					text-align: center;
+				}
+				/* On mobile: image stacks below text, and the “18+” sits under the image */
+				.hero__art {
+					margin-top: 16px;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<!-- Simple web header (preview only) -->
+		<header class="sitebar">
+			<div class="sitebar__inner">
+				<img
+					class="sitebar__logo"
+					src="./LogoPlayMint.png"
+					width="140"
+					height="40"
+					alt="PlayMint logo"
+				/>
+				<nav class="sitebar__nav" aria-label="Primary">
+					<a href="../index.html">Main</a> ·
+					<a href="../emailTemplate/emailTemplate.html">Email Template</a> ·
+					<a href="../animation/animation.html">Animation</a>
+				</nav>
+			</div>
+		</header>
+
+		<!-- Email card preview -->
+		<main class="wrap">
+			<section class="card" aria-label="Email preview">
+				<!-- header row -->
+				<div class="card__head">
+					<div class="head__row"></div>
+				</div>
+
+				<!-- hero -->
+				<div class="hero">
+					<div class="hero__grid">
+						<!-- Left: copy -->
+						<div class="hero__copy">
+							<h1 class="hero__title">
+								Your <span class="accent">Welcome Pack</span> is Inside
+							</h1>
+							<p class="hero__text">
+								Use code <strong style="color: #eaf7f1">100BONUS</strong> for
+								100% bonus up to 200% + 50 free spins.
+							</p>
+							<a class="btn" href="#">GET STARTED</a>
+							<p style="margin: 14px 0 0; font-size: 12px; color: #7f948c">
+								Bonus terms apply. Wagering requirements may apply.
+							</p>
+						</div>
+
+						<!-- Right: image (+ 18+ line under it on mobile and desktop) -->
+						<div class="hero__art">
+							<img
+								class="hero__img"
+								src="../assets/emailsMainPic.png"
+								alt="Casino chips"
+							/>
+							<div class="muted">18+ • Play responsibly</div>
+						</div>
+					</div>
+				</div>
+
+				<!-- features -->
+				<div class="features" aria-label="Key benefits">
+					<article class="feat">
+						<img
+							src="../assets/LightningIcon.png"
+							alt=""
+							width="24"
+							height="24"
+						/>
+						<h3>Lightning Payouts</h3>
+						<p>Get your winnings in minutes.</p>
+					</article>
+					<article class="feat">
+						<img src="../assets/TopIcon.png" alt="" width="24" height="24" />
+						<h3>Top Providers</h3>
+						<p>Only the best-rated games.</p>
+					</article>
+					<article class="feat">
+						<img src="../assets/smartIcon.png" alt="" width="24" height="24" />
+						<h3>Smart Missions</h3>
+						<p>Complete tasks, unlock rewards.</p>
+					</article>
+				</div>
+
+				<!-- footer -->
+				<footer class="card__foot">
+					© 2025 PlayMint • <a href="#">Privacy</a> •
+					<a href="#">Responsible Gaming</a><br />
+					Web preview of marketing email.
+					<span class="social">
+						<img src="../assets/x.png" alt="X" />
+						<img src="../assets/insta.png" alt="Instagram" />
+						<img src="../assets/facebook.png" alt="Facebook" />
+					</span>
+				</footer>
+			</section>
+		</main>
+	</body>
+</html>

@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>PlayMint • Promo</title>
+
+		<!-- Fonts -->
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@100;200;300;400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+
+		<!-- Favicons -->
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="./favicon_io/apple-touch-icon.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="./favicon_io/favicon-32x32.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="16x16"
+			href="./favicon_io/favicon-16x16.png"
+		/>
+		<link rel="manifest" href="./favicon_io/site.webmanifest" />
+		<link rel="shortcut icon" href="./favicon_io/android-chrome-512x512.png" />
+		<meta name="theme-color" content="#0b0e13" />
+
+		<!-- Compiled CSS -->
+		<link rel="stylesheet" href="./styles/main.css" />
+
+		<!-- Tiny overrides to ensure image size & hide breakpoint -->
+		<style>
+			/* shrink and cap the hero image, keep right-aligned; hide below 960px */
+			.hero__art {
+				display: none;
+			}
+			@media (min-width: 960px) {
+				.hero__art {
+					display: flex;
+					justify-content: flex-end;
+					align-self: start;
+				}
+				.hero__art > img {
+					width: clamp(200px, 28vw, 420px);
+					height: auto;
+					max-width: 100%;
+				}
+			}
+
+			/* desktop nav shown ≥900px, hamburger below (in case your main.css doesn't contain it) */
+			@media (min-width: 900px) {
+				.nav {
+					display: flex !important;
+				}
+				.menu-toggle {
+					display: none !important;
+				}
+				.mobile-nav {
+					display: none !important;
+				}
+			}
+			/* default mobile state */
+			.nav {
+				display: none;
+			}
+			.mobile-nav[hidden] {
+				display: none !important;
+			}
+		</style>
+	</head>
+
+	<body>
+		<a class="skip-link" href="#main">Skip to content</a>
+
+		<!-- Header / Nav -->
+		<header class="topbar" role="banner">
+			<div class="container topbar__inner">
+				<a class="brand" href="#" aria-label="PlayMint Home">
+					<img
+						class="brand__logo"
+						src="./assets/LogoPlayMint.png"
+						alt="PlayMint logo"
+						width="120"
+						height="32"
+					/>
+				</a>
+
+				<button
+					class="menu-toggle"
+					type="button"
+					aria-controls="mobile-nav"
+					aria-expanded="false"
+					aria-label="Open menu"
+				>
+					<span class="menu-toggle__bar"></span>
+					<span class="menu-toggle__bar"></span>
+					<span class="menu-toggle__bar"></span>
+				</button>
+
+				<!-- Mobile slide-over -->
+				<div id="mobile-nav" class="mobile-nav" hidden>
+					<nav aria-label="Mobile">
+						<ul class="mobile-nav__list">
+							<li><a class="mobile-nav__link" href="index.html">Main</a></li>
+							<li>
+								<a
+									class="mobile-nav__link"
+									href="emailTemplate/emailTemplate.html"
+									>Email Template</a
+								>
+							</li>
+							<li>
+								<a class="mobile-nav__link" href="./animation/animation.html"
+									>Animation</a
+								>
+							</li>
+						</ul>
+					</nav>
+				</div>
+
+				<nav id="primary-nav" aria-label="Primary">
+					<ul class="nav">
+						<li><a class="nav__link" href="index.html">Main</a></li>
+						<li>
+							<a class="nav__link" href="./emailTemplate/emailTemplate.html"
+								>Email Template</a
+							>
+						</li>
+						<li>
+							<a class="nav__link" href="./animation/animation.html"
+								>Animation</a
+							>
+						</li>
+					</ul>
+				</nav>
+			</div>
+
+			<!-- Mobile slide-over -->
+			<div class="mobile-nav" hidden>
+				<nav aria-label="Mobile">
+					<ul class="mobile-nav__list">
+						<li><a class="mobile-nav__link" href="index.html">Main</a></li>
+						<li><a class="mobile-nav__link" href="#">Emai Template</a></li>
+						<li>
+							<a class="mobile-nav__link" href="./animation/animation.html"
+								>Animation</a
+							>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</header>
+
+		<main id="main">
+			<section class="hero container" aria-labelledby="hero-title">
+				<div class="hero__copy">
+					<h1 id="hero-title">
+						<span class="line">100% BONUS</span>
+						<span class="line">UP TO <span class="accent">200%</span></span>
+						<span class="subline">+50 new spins</span>
+					</h1>
+
+					<form
+						class="hero__form"
+						action="#"
+						method="post"
+						onsubmit="event.preventDefault(); document.getElementById('msg').textContent='Thanks! Check your inbox.';"
+					>
+						<label class="sr-only" for="email">Email address</label>
+						<input
+							id="email"
+							name="email"
+							type="email"
+							inputmode="email"
+							placeholder="Email address"
+							required
+						/>
+						<button class="btn btn--primary" type="submit">GET STARTED</button>
+					</form>
+
+					<p id="msg" class="hero__msg" aria-live="polite">
+						18+ • Play responsibly
+					</p>
+				</div>
+
+				<!-- right-side art (desktop only; untouched position) -->
+				<figure class="hero__art" aria-hidden="true">
+					<img src="./assets/RightSideImage.png" alt="" />
+				</figure>
+			</section>
+
+			<!-- Feature cards -->
+			<section class="features container" aria-label="Key benefits">
+				<article class="card">
+					<div class="card__icon">
+						<img src="./assets/LightningIcon.png" alt="" />
+					</div>
+					<div class="card__body">
+						<h2 class="card__title">Lightning Payouts</h2>
+						<p class="card__text">Get your winnings in minutes</p>
+					</div>
+				</article>
+
+				<article class="card">
+					<div class="card__icon">
+						<img src="./assets/TopIcon.png" alt="" />
+					</div>
+					<div class="card__body">
+						<h2 class="card__title">Top Providers</h2>
+						<p class="card__text">
+							Enjoy the best games from top-rated creators
+						</p>
+					</div>
+				</article>
+
+				<article class="card">
+					<div class="card__icon">
+						<img src="./assets/smartIcon.png" alt="" />
+					</div>
+					<div class="card__body">
+						<h2 class="card__title">Smart Missions</h2>
+						<p class="card__text">Complete tasks and unlock rewards</p>
+					</div>
+				</article>
+			</section>
+		</main>
+
+		<footer class="site-footer">
+			<div class="container">
+				<small
+					>© 2025 PlayMint • <a href="#">Privacy</a> •
+					<a href="#">Responsible Gaming</a></small
+				>
+			</div>
+		</footer>
+		<script src="script.js"></script>
+		<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+	</body>
+</html>

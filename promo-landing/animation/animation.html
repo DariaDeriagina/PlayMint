@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>PlayMint • Animation</title>
+
+		<!-- Favicons -->
+		<link
+			rel="apple-touch-icon"
+			sizes="180x180"
+			href="../favicon_io/apple-touch-icon.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="32x32"
+			href="../favicon_io/favicon-32x32.png"
+		/>
+		<link
+			rel="icon"
+			type="image/png"
+			sizes="16x16"
+			href="../favicon_io/favicon-16x16.png"
+		/>
+		<link rel="manifest" href="../favicon_io/site.webmanifest" />
+		<link rel="shortcut icon" href="../favicon_io/android-chrome-512x512.png" />
+		<meta name="theme-color" content="#0b0e13" />
+
+		<!-- Styles -->
+		<link rel="stylesheet" href="./animation.css" />
+		<link rel="stylesheet" href="../styles/main.css" />
+
+		<!-- GSAP -->
+		<script
+			src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"
+			defer
+		></script>
+		<script src="./animation.js" defer></script>
+	</head>
+	<body>
+		<!-- Header / Nav -->
+		<header class="topbar" role="banner">
+			<div class="container topbar__inner">
+				<a class="brand" href="../index.html" aria-label="PlayMint Home">
+					<img
+						class="brand__logo"
+						src="../assets/LogoPlayMint.png"
+						alt="PlayMint logo"
+						width="140"
+						height="40"
+					/>
+				</a>
+
+				<!-- Hamburger (mobile) -->
+				<button
+					class="menu-toggle"
+					type="button"
+					aria-controls="mobile-nav"
+					aria-expanded="false"
+					aria-label="Open menu"
+				>
+					<span class="menu-toggle__bar"></span>
+					<span class="menu-toggle__bar"></span>
+					<span class="menu-toggle__bar"></span>
+				</button>
+
+				<!-- Desktop nav -->
+				<nav class="primary-nav" aria-label="Primary">
+					<ul class="nav">
+						<li><a class="nav__link" href="../index.html">Main</a></li>
+						<li>
+							<a class="nav__link" href="../emailTemplate/emailTemplate.html"
+								>Email Template</a
+							>
+						</li>
+						<li>
+							<a class="nav__link" href="./animation.html" aria-current="page"
+								>Animation</a
+							>
+						</li>
+					</ul>
+				</nav>
+			</div>
+
+			<!-- Mobile dropdown -->
+			<div id="mobile-nav" class="mobile-nav" hidden>
+				<nav aria-label="Mobile">
+					<ul class="mobile-nav__list">
+						<li><a class="mobile-nav__link" href="../index.html">Main</a></li>
+						<li>
+							<a
+								class="mobile-nav__link"
+								href="../emailTemplate/emailTemplate.html"
+								>EmailTemplate</a
+							>
+						</li>
+						<li>
+							<a class="mobile-nav__link" href="./animation.html">Animation</a>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</header>
+		<main class="stage" aria-label="Roulette Cinematic Demo">
+			<figure class="art" aria-hidden="true">
+				<img class="art__wheel" src="../assets/wheel.png" alt="" />
+				<img
+					class="art__chip"
+					src="../assets/chip1.png"
+					alt=""
+					data-depth="0.35"
+				/>
+				<img
+					class="art__chip"
+					src="../assets/chip2.png"
+					alt=""
+					data-depth="0.55"
+				/>
+			</figure>
+
+			<div class="label">
+				<strong>PlayMint</strong> • Cinematic Hero Motion
+				<span class="hint">Move your mouse</span>
+			</div>
+		</main>
+		<script src="script.js"></script>
+	</body>
+</html>

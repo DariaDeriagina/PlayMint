@@ -1,0 +1,132 @@
+/* -----------------------
+   Base / Tokens / Resets
+------------------------ */
+
+:root {
+	/* Brand palette */
+	--bg: #131314;
+	--surface: #10151d;
+	--text: #e8edf2;
+	--muted: #9fb0c0;
+	--mint: #21d07a;
+	--mint-ink: #081811;
+
+	/* Layout */
+	--container: clamp(320px, 92vw, 1120px);
+	--radius: 16px;
+	--gap: clamp(12px, 2vw, 24px);
+
+	/* Effects */
+	--border: 1px solid color-mix(in srgb, var(--text) 10%, transparent);
+	--focus: 2px solid var(--mint);
+}
+
+@media (prefers-color-scheme: light) {
+	:root {
+		--bg: #131314;
+		--surface: #ffffff;
+		--text: #0c1116;
+		--muted: #5b6977;
+		--mint: #0cc974;
+		--mint-ink: #062716;
+		--border: 1px solid color-mix(in srgb, var(--text) 12%, transparent);
+	}
+}
+
+/* Reset */
+* {
+	box-sizing: border-box;
+}
+html,
+body {
+	height: 100%;
+}
+body {
+	margin: 0;
+	background: var(--bg);
+	color: var(--text);
+	font-family: Inter, system-ui, "Segoe UI", Roboto, Arial, sans-serif;
+	line-height: 1.55;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+a {
+	color: var(--mint);
+	text-decoration: none;
+}
+:focus-visible {
+	outline: var(--focus);
+	outline-offset: 2px;
+}
+
+/* Utilities */
+.container {
+	width: var(--container);
+	margin-inline: auto;
+	padding-inline: clamp(12px, 2vw, 24px);
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+.skip-link {
+	position: absolute;
+	left: -9999px;
+	top: auto;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+.skip-link:focus {
+	position: fixed;
+	left: 12px;
+	top: 12px;
+	width: auto;
+	height: auto;
+	background: var(--surface);
+	color: var(--text);
+	padding: 8px 12px;
+	border-radius: 10px;
+	z-index: 1000;
+}
+
+/* Type scale */
+h1,
+h2,
+h3 {
+	margin: 0 0 8px 0;
+	font-family: Poppins, Inter, system-ui, sans-serif;
+	color: var(--text);
+}
+h1 {
+	font-weight: 700;
+	font-size: clamp(40px, 6vw, 56px);
+	line-height: 1.1;
+	letter-spacing: -0.02em;
+}
+h2 {
+	font-weight: 600;
+	font-size: clamp(18px, 2.2vw, 22px);
+	line-height: 1.2;
+}
+p {
+	margin: 0 0 10px 0;
+	color: var(--text);
+}
+.muted {
+	color: var(--muted);
+}
